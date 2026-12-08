@@ -1,0 +1,108 @@
+{
+    "run":  "func_120",
+    "real_speed":  "100.16 %",
+    "steps":  [
+                  {
+                      "id":  "b01_idle",
+                      "action":  "power on, IDLE (rate measured)",
+                      "sim_action_s":  8.3,
+                      "sim_capture_s":  8.9,
+                      "serial_new":  ""
+                  },
+                  {
+                      "id":  "b02_checking",
+                      "action":  "press START",
+                      "sim_action_s":  9.25,
+                      "sim_capture_s":  11.3,
+                      "serial_new":  "STARTED\nRATE=120mL/h SET=95mL/h VOL=0mL STATE=CHECKING\n"
+                  },
+                  {
+                      "id":  "b03_after_window",
+                      "action":  "10 s window over (Set 95 from pot)",
+                      "sim_action_s":  20.8,
+                      "sim_capture_s":  20.85,
+                      "serial_new":  ""
+                  },
+                  {
+                      "id":  "b04_ok",
+                      "action":  "send T=120",
+                      "sim_action_s":  21.2,
+                      "sim_capture_s":  23.85,
+                      "serial_new":  "RATE=120mL/h SET=95mL/h VOL=0mL STATE=FAST\n\nOK\n"
+                  },
+                  {
+                      "id":  "b05_too_fast",
+                      "action":  "send T=100",
+                      "sim_action_s":  24.2,
+                      "sim_capture_s":  26.85,
+                      "serial_new":  "RATE=120mL/h SET=120mL/h VOL=0mL STATE=OK\nOK\nALERT: FAST\nRATE=120mL/h SET=100mL/h VOL=0mL STATE=FAST\n"
+                  },
+                  {
+                      "id":  "b06_too_slow",
+                      "action":  "send T=140",
+                      "sim_action_s":  27.1,
+                      "sim_capture_s":  29.8,
+                      "serial_new":  "OK\nALERT: SLOW\nRATE=120mL/h SET=140mL/h VOL=0mL STATE=SLOW\nRATE=120mL/h SET=140mL/h VOL=0mL STATE=SLOW\n"
+                  },
+                  {
+                      "id":  "b07_mute",
+                      "action":  "send M",
+                      "sim_action_s":  31.55,
+                      "sim_capture_s":  33.05,
+                      "serial_new":  "RATE=120mL/h SET=140mL/h VOL=0mL STATE=SLOW\nOK\n"
+                  },
+                  {
+                      "id":  "b08_t999",
+                      "action":  "send T=999",
+                      "sim_action_s":  33.35,
+                      "sim_capture_s":  34.6,
+                      "serial_new":  "RATE=120mL/h SET=140mL/h VOL=0mL STATE=SLOW\n\nERR\n"
+                  },
+                  {
+                      "id":  "b09_x",
+                      "action":  "send X",
+                      "sim_action_s":  34.9,
+                      "sim_capture_s":  36.15,
+                      "serial_new":  "ERR\nRATE=120mL/h SET=140mL/h VOL=0mL STATE=SLOW\n"
+                  },
+                  {
+                      "id":  "b10_df60",
+                      "action":  "send DF=60",
+                      "sim_action_s":  36.45,
+                      "sim_capture_s":  40.15,
+                      "serial_new":  "OK\nRATE=40mL/h SET=140mL/h VOL=0mL STATE=SLOW\nRATE=40mL/h SET=140mL/h VOL=0mL STATE=SLOW\n"
+                  },
+                  {
+                      "id":  "b11_df20",
+                      "action":  "send DF=20",
+                      "sim_action_s":  40.45,
+                      "sim_capture_s":  44.15,
+                      "serial_new":  "OK\nRATE=120mL/h SET=140mL/h VOL=1mL STATE=SLOW\nRATE=120mL/h SET=140mL/h VOL=1mL STATE=SLOW\n"
+                  },
+                  {
+                      "id":  "b12_reset",
+                      "action":  "send R",
+                      "sim_action_s":  44.6,
+                      "sim_capture_s":  47.3,
+                      "serial_new":  "OK\nRATE=120mL/h SET=140mL/h VOL=0mL STATE=SLOW\n"
+                  },
+                  {
+                      "id":  "b13_t0",
+                      "action":  "send T=0",
+                      "sim_action_s":  47.65,
+                      "sim_capture_s":  50.25,
+                      "serial_new":  "RATE=120mL/h SET=140mL/h VOL=0mL STATE=SLOW\nOK\nALERT: FAST\nRATE=120mL/h SET=95mL/h VOL=0mL STATE=FAST\n"
+                  },
+                  {
+                      "id":  "b14_user_stop",
+                      "action":  "press START again",
+                      "sim_action_s":  50.55,
+                      "sim_capture_s":  53.2,
+                      "serial_new":  "STOPPED BY USER\nRATE=120mL/h SET=95mL/h VOL=0mL STATE=IDLE\n"
+                  }
+              ],
+    "extra":  {
+                  "start_pressed_s":  9.25,
+                  "first_rate_seen_s":  8.2
+              }
+}

@@ -1,0 +1,55 @@
+{
+    "run":  "stop_c2",
+    "real_speed":  "100.59 %",
+    "steps":  [
+                  {
+                      "id":  "c10_start",
+                      "action":  "press START, then T=120 during the setup window",
+                      "sim_action_s":  8.3,
+                      "sim_capture_s":  10.35,
+                      "serial_new":  "STARTED\nOK\nRATE=120mL/h SET=120mL/h VOL=0mL STATE=CHECKING\n"
+                  },
+                  {
+                      "id":  "c11_ok",
+                      "action":  "setup window over, drip at 120 mL/h",
+                      "sim_action_s":  20.7,
+                      "sim_capture_s":  20.7,
+                      "serial_new":  ""
+                  },
+                  {
+                      "id":  "c12_clock_off",
+                      "action":  "switch the drop clock off (drip stops)",
+                      "sim_action_s":  21.1,
+                      "sim_capture_s":  22.1,
+                      "serial_new":  "RATE=120mL/h SET=120mL/h VOL=0mL STATE=OK\n\n"
+                  },
+                  {
+                      "id":  "c13_stopped",
+                      "action":  "STOPPED alarm",
+                      "sim_action_s":  31.15,
+                      "sim_capture_s":  32,
+                      "serial_new":  ""
+                  },
+                  {
+                      "id":  "c14_clock_on",
+                      "action":  "switch the drop clock on again",
+                      "sim_action_s":  32.25,
+                      "sim_capture_s":  33.25,
+                      "serial_new":  "TE=0mL/h SET=120mL/h VOL=0mL STATE=STOPPED\n"
+                  },
+                  {
+                      "id":  "c15_recovered",
+                      "action":  "drip running again",
+                      "sim_action_s":  40.4,
+                      "sim_capture_s":  40.9,
+                      "serial_new":  ""
+                  }
+              ],
+    "extra":  {
+                  "state_ok_again_seen_s":  40.4,
+                  "clock_on_s":  32.2,
+                  "start_pressed_s":  8.2,
+                  "alert_stopped_first_seen_s":  31.15,
+                  "clock_off_s":  21.05
+              }
+}

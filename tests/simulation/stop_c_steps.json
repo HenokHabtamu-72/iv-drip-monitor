@@ -1,0 +1,31 @@
+{
+    "run":  "stop_c",
+    "real_speed":  "099.76 %",
+    "steps":  [
+                  {
+                      "id":  "c01_idle_noclock",
+                      "action":  "power on, drop clock not running (IDLE)",
+                      "sim_action_s":  3.1,
+                      "sim_capture_s":  3.1,
+                      "serial_new":  ""
+                  },
+                  {
+                      "id":  "c02_checking",
+                      "action":  "press START",
+                      "sim_action_s":  3.55,
+                      "sim_capture_s":  5.55,
+                      "serial_new":  "STARTED\nRATE=0mL/h SET=95mL/h VOL=0mL STATE=CHECKING\n"
+                  },
+                  {
+                      "id":  "c03_stopped",
+                      "action":  "10 s window + ~10 s with no drops",
+                      "sim_action_s":  24.55,
+                      "sim_capture_s":  24.55,
+                      "serial_new":  ""
+                  }
+              ],
+    "extra":  {
+                  "alert_stopped_first_seen_s":  13.75,
+                  "start_pressed_s":  3.5
+              }
+}
