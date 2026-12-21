@@ -1,0 +1,22 @@
+# Local MPLAB X projects and XC8 build products
+**/nbproject/private/
+**/build/
+**/dist/
+*.elf
+*.map
+*.o
+*.p1
+*.sdb
+
+# Local inputs and reports for the cycle counter
+/tests/models/iv.hex
+/tests/models/iv.sym
+/tests/models/isr_cycles.json
+__pycache__/
+*.py[cod]
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
